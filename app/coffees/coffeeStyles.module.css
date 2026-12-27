@@ -1,0 +1,223 @@
+/* Roastery look - Chapter 4's project theme: a dark, small-batch coffee shop. */
+
+.coffeeSite {
+    --bg: #1c1614;
+    --panel: #271f1c;
+    --cream: #f3ead9;
+    --muted: #b6a596;
+    --amber: #e0903c;
+    --amber-dark: #b9712a;
+    --line: #3a2f2a;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+:global(body):has(.coffeeSite) {
+    margin: 0;
+}
+
+.coffeeSite * {
+    box-sizing: border-box;
+}
+
+/* Site header from the root layout: brand on the left, nav on the right. */
+.coffeeSite header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.coffeeSite header nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.navLink {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+}
+
+.navLink:hover {
+    color: var(--cream);
+}
+
+/* The link for the page you're on gets aria-current="page" from NavLinks. */
+.navLink[aria-current="page"] {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+}
+
+.coffeeSite main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+}
+
+.coffeeSite h1 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.75rem;
+}
+
+.coffeeSite h2 {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.lede {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 52ch;
+}
+
+/* Featured single origin on the home page. */
+.featured {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.featured h2 {
+    font-size: 1.3rem;
+}
+
+/* The coffee list, used on the menu page and inside the roast filter. */
+.coffees {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.coffees li {
+    padding: 1.25rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.coffeeHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--amber);
+}
+
+.roast {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.notes {
+    margin: 0.5rem 0 1rem;
+    color: var(--cream);
+}
+
+/* The favorite toggle (a client component). */
+.fav {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+}
+
+.fav:hover {
+    border-color: var(--amber);
+}
+
+.fav[aria-pressed="true"] {
+    color: var(--amber);
+    border-color: var(--amber);
+}
+
+/* The roast filter buttons (a client component). */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.filter {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+}
+
+.filter:hover {
+    color: var(--cream);
+}
+
+.filter[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--amber);
+    border-color: var(--amber);
+}
+
+/* "Back to home" button on the coffees page, navigates with useRouter. */
+.homeButton {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cream);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    margin-top: 2rem;
+    cursor: pointer;
+}
+
+.homeButton:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+}
