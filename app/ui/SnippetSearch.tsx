@@ -15,9 +15,20 @@ export default function SnippetSearch() {
     //    the fetch returns every snippet.
 
     useEffect(() => {
-        fetch(`/api/snippets?q=${encodeURIComponent(query)}`)
-            .then(res => res.json())
-            .then(results => setResults(results))
+        try {
+            fetch(`/api/snippets?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(results => {
+                    console.log(results)
+                    if (results.message === "No snippets found") {
+                        setResults([])
+                    } else {
+                        setResults(results)
+                    }
+                })
+        } catch (error) {
+            console.error("Error fetching snippets:", error)
+        }
     }, [query])
 
     return (

@@ -4,7 +4,12 @@ import Link from "next/link"
 export default function BlogPage() {
   return (
     <main>
-      <h1>The Inkwell Blog</h1>
+      <h1>Inkwell</h1>
+      <p>
+        Short essays on writing, reading, and the quiet craft of putting one
+        word after another.
+      </p>
+      <h2>Latest essays</h2>
       <ul>
         {posts.map((post: Post) => (
           <li key={post.slug}>
